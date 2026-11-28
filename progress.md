@@ -6,9 +6,9 @@ Sistema integral multi-sede para **Fresco Barbería** (Villa El Salvador y Villa
 ## 2. Decisiones Técnicas Clave
 - Framework: Next.js 16 (App Router + `proxy.ts`) + TypeScript estricto + Tailwind CSS v4.
 - Base de Datos: Neon PostgreSQL con Drizzle ORM (`prepare: false`).
-- UI: Tokens semánticos centralizados (`globals.css` `@theme inline`) + shadcn/ui (`field`, `label`, etc.) + Sonner.
+- UI: Modo claro por defecto fiel a Fresco Barbería (hielo suave + tarjetas blancas + turquesa `#1CA9B8` + petrol `#0B6E78` + navy `#1E2436`) y tipografía única `Plus Jakarta Sans` (`tabular-nums` para cifras).
 - Seguridad: Web Crypto API HMAC (Edge compatible), hash `scrypt` con sal aleatoria (`password.ts`), RBAC multi-rol no excluyente (`owner`, `manager`, `barber`, `client` + `barber_profiles`).
-- Estética: Inspirada en Linear / Supabase (Bento Grids asimétricos, tablas densas, sin clichés).
+- Logo: Componente vectorial reutilizable `FrescoLogo` en `src/components/shared/fresco-logo.tsx`.
 
 ## 3. Estado de Módulos
 - [x] Inicialización del entorno, Tailwind v4 y tokens semánticos

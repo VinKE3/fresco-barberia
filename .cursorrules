@@ -3,10 +3,11 @@
 ## 1. Stack Obligatorio
 - Next.js 16 (App Router, `src/proxy.ts`), TypeScript estricto, Tailwind CSS v4 (`@theme inline` en `globals.css`), shadcn/ui (`field` para formularios), Drizzle ORM, Zod v4, React Server Actions.
 
-## 2. Reglas de UI/UX (Estética Linear / Supabase)
+## 2. Reglas de UI/UX (Identidad Fresco Barbería · Light-First)
 - PROHIBIDO el diseño genérico de IA: Prohibido iniciar con 4 tarjetas cuadradas idénticas arriba o sombras difusas (`shadow-2xl`).
-- PROHIBIDO colores fijos arbitrarios (como `bg-blue-600` o `text-gray-400`). Usa EXCLUSIVAMENTE tokens semánticos (`bg-background`, `bg-card`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `bg-primary`, `text-primary-foreground`, `bg-success`, `bg-warning`, `border-border`).
-- Usa Bento Grids asimétricos, tablas densas y legibles, fuentes `font-mono` para IDs, fechas y cifras numéricas.
+- TIPOGRAFÍA ÚNICA OBLIGATORIA: Usa EXCLUSIVAMENTE `Plus Jakarta Sans` (`font-sans`) en toda la aplicación. PROHIBIDO mezclar fuentes secundarias o `font-mono`; usa la utilidad `tabular-nums` para precios (`S/`), horas, conteos de cupones e IDs.
+- PROHIBIDO colores fijos arbitrarios (como `bg-blue-600`, `bg-teal-500` o `text-gray-400`). Usa EXCLUSIVAMENTE tokens semánticos (`bg-background`, `bg-card`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `bg-primary`, `text-primary-foreground`, `bg-brand-deep`, `text-brand-deep`, `bg-secondary`, `text-secondary-foreground`, `bg-success`, `bg-warning`, `bg-destructive`, `border-border`).
+- Estética limpia y luminosa fiel a `frescobarberia.app.qcarta.com`: fondo hielo suave (`bg-background`), tarjetas blancas (`bg-card`) con bordes limpios (`border-border`), botones turquesa (`bg-primary`) con forma `rounded-full` o `rounded-xl` según contexto, y tablas/Bento Grids asimétricos legibles.
 
 ## 3. Estándar de Seguridad Universal (Zero Trust)
 - Cero Identidad del Cliente: PROHIBIDO recibir `userId`, `tenantId` o `role` en parámetros de entrada. Se obtienen del payload firmado en `guardedAction`.

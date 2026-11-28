@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Plataforma Web Modular",
-  description: "Arquitectura escalable y segura",
+  title: "Fresco Barbería — Turnos, Cuponera QR y Gestión Multi-Sede",
+  description:
+    "Sistema integral multi-sede para Fresco Barbería (Villa El Salvador y Villa María del Triunfo).",
 };
 
 export default function RootLayout({
@@ -24,8 +22,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`dark ${geistSans.variable} ${geistMono.variable}`}>
-      <body className="antialiased">
+    <html lang="es" className={plusJakartaSans.variable}>
+      <body className="font-sans antialiased bg-background text-foreground">
         {children}
         <Toaster position="top-right" richColors />
       </body>
