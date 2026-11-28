@@ -48,7 +48,9 @@ export async function proxy(request: NextRequest) {
 
   // 2. Redirigir usuarios autenticados fuera de páginas de autenticación
   if (session.valid && isAuthRoute) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+    const target =
+      session.data?.role === "client" ? "/mi-cuenta" : "/dashboard";
+    return NextResponse.redirect(new URL(target, request.url));
   }
 
   // 3. Verificar rol extraído del payload firmado criptográficamente
