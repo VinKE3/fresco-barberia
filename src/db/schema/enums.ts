@@ -72,3 +72,13 @@ export const referralStatusEnum = pgEnum("referral_status", [
   "rewarded",
   "cancelled",
 ]);
+
+export const expenseCategoryEnum = pgEnum("expense_category", [
+  "rent",
+  "utilities",
+  "internet",
+  "marketing",
+  "maintenance",
+  "salary",
+  "other",
+]);

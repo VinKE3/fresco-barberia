@@ -6,9 +6,11 @@ import {
   barberProfiles,
   barberSchedules,
   branches,
+  branchExpenses,
   branchInventory,
   branchScheduleOverrides,
   branchSchedules,
+  cashRegisterClosures,
   inventoryMovements,
   loyaltyLedger,
   loyaltyTiers,
@@ -43,6 +45,8 @@ function atLimaTime(base: Date, hour: number, minute: number): Date {
 }
 
 async function resetAllData() {
+  await db.delete(cashRegisterClosures);
+  await db.delete(branchExpenses);
   await db.delete(loyaltyLedger);
   await db.delete(referrals);
   await db.delete(orderItems);
@@ -900,8 +904,60 @@ async function seed() {
     },
   ]);
 
+  // 14. Gastos operativos por sede y arqueo de caja de ayer
+  const todayYmd = formatDateYmd(today);
+  const yesterdayYmd = formatDateYmd(yesterday);
+
+  await db.insert(branchExpenses).values([
+    {
+      branchId: vesBranch.id,
+      category: "rent",
+      description: "Alquiler mensual local Villa El Salvador (prorrateo)",
+      amount: "1200.00",
+      expenseDate: todayYmd,
+      recordedByUserId: diegoUser.id,
+    },
+    {
+      branchId: vesBranch.id,
+      category: "utilities",
+      description: "Recibo de luz e internet fibra VES",
+      amount: "210.00",
+      expenseDate: yesterdayYmd,
+      recordedByUserId: diegoUser.id,
+    },
+    {
+      branchId: vmtBranch.id,
+      category: "rent",
+      description: "Alquiler local Villa María del Triunfo",
+      amount: "1050.00",
+      expenseDate: todayYmd,
+      recordedByUserId: mateoUser.id,
+    },
+    {
+      branchId: vmtBranch.id,
+      category: "marketing",
+      description: "Pauta TikTok / Instagram Ads zona Sur",
+      amount: "150.00",
+      expenseDate: yesterdayYmd,
+      recordedByUserId: diegoUser.id,
+    },
+  ]);
+
+  await db.insert(cashRegisterClosures).values([
+    {
+      branchId: vesBranch.id,
+      closureDate: yesterdayYmd,
+      expectedCash: "35.00",
+      countedCash: "35.00",
+      difference: "0.00",
+      digitalTotal: "0.00",
+      notes: "Cierre cuadrado sin observaciones",
+      closedByUserId: diegoUser.id,
+    },
+  ]);
+
   console.log(
-    "✅ Seed completado: 2 sedes, 3 barberos/staff, 6 clientes, 6 servicios, 8 productos, 6 turnos, 4 tickets y reglas de fidelización."
+    "✅ Seed completado: 2 sedes, 3 barberos/staff, 6 clientes, 6 servicios, 8 productos, 6 turnos, 4 tickets, gastos y reglas de fidelización."
   );
 }
 

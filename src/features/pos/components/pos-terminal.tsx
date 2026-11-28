@@ -4,6 +4,7 @@ import {
   Banknote,
   Cake,
   Check,
+  ClipboardCheck,
   CreditCard,
   Gift,
   MapPin,
@@ -21,6 +22,16 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import {
   Table,
   TableBody,
@@ -75,6 +86,13 @@ type PosTerminalProps = {
     totalCommissions: number;
     totalsByMethod: Record<PaymentMethod, number>;
     recentOrders: CashOrderRow[];
+    todayClosure: {
+      expectedCash: string;
+      countedCash: string;
+      difference: string;
+      notes: string | null;
+      closedAt: Date;
+    } | null;
   };
 };
 
@@ -613,14 +631,59 @@ export function PosTerminal(props: PosTerminalProps) {
                 generadas.
               </p>
             </div>
-            <Badge
-              variant="secondary"
-              className="rounded-full px-3.5 py-1 text-xs font-extrabold tabular-nums text-brand-deep"
-            >
-              {props.cashSummary.ordersCount} tickets · S/{" "}
-              {props.cashSummary.grandTotal.toFixed(2)}
-            </Badge>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge
+                variant="secondary"
+                className="rounded-full px-3.5 py-1 text-xs font-extrabold tabular-nums text-brand-deep"
+              >
+                {props.cashSummary.ordersCount} tickets · S/{" "}
+                {props.cashSummary.grandTotal.toFixed(2)}
+              </Badge>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() =>
+                  pos.openClosureModal(props.cashSummary.totalsByMethod.cash)
+                }
+                className="rounded-full font-bold"
+              >
+                <ClipboardCheck className="size-3.5" />
+                {props.cashSummary.todayClosure
+                  ? "Actualizar arqueo"
+                  : "Registrar arqueo"}
+              </Button>
+            </div>
           </div>
+
+          {props.cashSummary.todayClosure && (
+            <div
+              className={cn(
+                "flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-3 text-xs",
+                Number(props.cashSummary.todayClosure.difference) === 0
+                  ? "border-success/30 bg-success/10 text-success"
+                  : Number(props.cashSummary.todayClosure.difference) > 0
+                    ? "border-primary/30 bg-secondary/70 text-brand-deep"
+                    : "border-destructive/30 bg-destructive/10 text-destructive"
+              )}
+            >
+              <span className="font-bold">
+                Arqueo registrado: Esperado S/{" "}
+                <span className="tabular-nums">
+                  {props.cashSummary.todayClosure.expectedCash}
+                </span>{" "}
+                · Contado S/{" "}
+                <span className="tabular-nums">
+                  {props.cashSummary.todayClosure.countedCash}
+                </span>
+              </span>
+              <span className="font-extrabold tabular-nums">
+                {Number(props.cashSummary.todayClosure.difference) === 0
+                  ? "Cuadrado (S/ 0.00)"
+                  : `Diferencia: S/ ${props.cashSummary.todayClosure.difference}`}
+              </span>
+            </div>
+          )}
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <div className="rounded-2xl border border-border bg-background p-3.5">
@@ -702,6 +765,88 @@ export function PosTerminal(props: PosTerminalProps) {
           )}
         </CardContent>
       </Card>
+
+      {/* Modal Arqueo / Cierre de Caja */}
+      <Dialog open={pos.closureOpen} onOpenChange={pos.setClosureOpen}>
+        <DialogContent className="rounded-3xl sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-lg font-extrabold">
+              Arqueo de caja ({props.todayYmd})
+            </DialogTitle>
+            <DialogDescription>
+              Compara el efectivo contado físicamente en caja contra lo que el
+              sistema registró hoy en efectivo.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 py-1">
+            <div className="rounded-2xl border border-border bg-background p-3.5 text-sm">
+              <div className="flex items-center justify-between">
+                <span className="text-muted-foreground">
+                  Efectivo esperado en sistema
+                </span>
+                <span className="font-extrabold tabular-nums text-brand-deep">
+                  S/ {props.cashSummary.totalsByMethod.cash.toFixed(2)}
+                </span>
+              </div>
+              <div className="mt-1 flex items-center justify-between text-xs text-muted-foreground">
+                <span>Diferencia estimada</span>
+                <span className="font-bold tabular-nums">
+                  S/{" "}
+                  {(
+                    (Number(pos.countedCash) || 0) -
+                    props.cashSummary.totalsByMethod.cash
+                  ).toFixed(2)}
+                </span>
+              </div>
+            </div>
+
+            <Field>
+              <FieldLabel htmlFor="closure-cash">
+                Efectivo contado físicamente (S/)
+              </FieldLabel>
+              <Input
+                id="closure-cash"
+                value={pos.countedCash}
+                onChange={(e) => pos.setCountedCash(e.target.value)}
+                className="h-10 rounded-xl tabular-nums"
+              />
+            </Field>
+
+            <Field>
+              <FieldLabel htmlFor="closure-notes">
+                Observaciones (opcional)
+              </FieldLabel>
+              <Input
+                id="closure-notes"
+                placeholder="ej. Todo cuadrado / vuelto inicial aparte"
+                value={pos.closureNotes}
+                onChange={(e) => pos.setClosureNotes(e.target.value)}
+                className="h-10 rounded-xl"
+              />
+            </Field>
+          </div>
+
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => pos.setClosureOpen(false)}
+              className="rounded-full"
+            >
+              Cancelar
+            </Button>
+            <Button
+              type="button"
+              disabled={pos.isClosingRegister}
+              onClick={() => pos.submitClosure(props.todayYmd)}
+              className="rounded-full font-bold"
+            >
+              {pos.isClosingRegister ? "Guardando..." : "Guardar arqueo"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { closeCashRegisterAction } from "@/features/analytics/actions/finance.actions";
 import {
   checkoutOrderAction,
   lookupClientAction,
@@ -87,6 +88,11 @@ export function usePosTerminal(params: {
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("yape");
   const [promoChoice, setPromoChoice] = useState<PromoChoice>("none");
   const [selectedTierId, setSelectedTierId] = useState<string | null>(null);
+
+  const [closureOpen, setClosureOpen] = useState(false);
+  const [countedCash, setCountedCash] = useState("0.00");
+  const [closureNotes, setClosureNotes] = useState("");
+  const [isClosingRegister, startClosingRegister] = useTransition();
 
   function switchBranch(nextBranchId: string) {
     router.push(`/dashboard/caja?branchId=${nextBranchId}`);
@@ -297,9 +303,43 @@ export function usePosTerminal(params: {
     });
   }
 
+  function openClosureModal(defaultExpectedCash: number) {
+    setCountedCash(defaultExpectedCash.toFixed(2));
+    setClosureNotes("");
+    setClosureOpen(true);
+  }
+
+  function submitClosure(closureDate: string) {
+    startClosingRegister(async () => {
+      const res = await closeCashRegisterAction({
+        branchId: params.selectedBranchId,
+        closureDate,
+        countedCash,
+        notes: closureNotes,
+      });
+
+      if (!res.success || !res.data) {
+        toast.error(res.error ?? "No se pudo registrar el arqueo.");
+        return;
+      }
+
+      const diff = Number(res.data.difference);
+      const diffMsg =
+        diff === 0
+          ? "Caja cuadrada sin diferencias."
+          : diff > 0
+            ? `Sobrante de S/ ${diff.toFixed(2)}.`
+            : `Faltante de S/ ${Math.abs(diff).toFixed(2)}.`;
+      toast.success(`Arqueo registrado. ${diffMsg}`);
+      setClosureOpen(false);
+      router.refresh();
+    });
+  }
+
   return {
     isLookingUp,
     isCheckingOut,
+    isClosingRegister,
     appointmentId,
     walkInLabel,
     barberProfileId,
@@ -311,17 +351,25 @@ export function usePosTerminal(params: {
     paymentMethod,
     promoChoice,
     selectedTierId,
+    closureOpen,
+    countedCash,
+    closureNotes,
     totals,
     setBarberProfileId,
     setSearchQuery,
     setPaymentMethod,
     setPromoChoice,
     setSelectedTierId,
+    setClosureOpen,
+    setCountedCash,
+    setClosureNotes,
     switchBranch,
     toggleService,
     changeProductQty,
     selectClient,
     runClientLookup,
     submitCheckout,
+    openClosureModal,
+    submitClosure,
   };
 }

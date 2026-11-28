@@ -4,6 +4,7 @@ import {
   appointments,
   barberProfiles,
   branchInventory,
+  cashRegisterClosures,
   inventoryMovements,
   loyaltyLedger,
   loyaltyTiers,
@@ -218,6 +219,7 @@ export async function getPosBootstrapData(
     promoRows,
     todayOrders,
     apptRows,
+    todayClosureRows,
   ] = await Promise.all([
     selectedBranchId
       ? db
@@ -335,6 +337,24 @@ export async function getPosBootstrapData(
           .where(eq(appointments.id, appointmentIdParam))
           .limit(1)
       : Promise.resolve([]),
+    selectedBranchId
+      ? db
+          .select({
+            expectedCash: cashRegisterClosures.expectedCash,
+            countedCash: cashRegisterClosures.countedCash,
+            difference: cashRegisterClosures.difference,
+            notes: cashRegisterClosures.notes,
+            closedAt: cashRegisterClosures.closedAt,
+          })
+          .from(cashRegisterClosures)
+          .where(
+            and(
+              eq(cashRegisterClosures.branchId, selectedBranchId),
+              eq(cashRegisterClosures.closureDate, limaNow.dateYmd)
+            )
+          )
+          .limit(1)
+      : Promise.resolve([]),
   ]);
 
   const orderIds = todayOrders.map((o) => o.id);
@@ -450,6 +470,7 @@ export async function getPosBootstrapData(
         mixed: round2(totalsByMethod.mixed),
       },
       recentOrders: todayOrders.slice(0, 10),
+      todayClosure: todayClosureRows[0] ?? null,
     },
   };
 }

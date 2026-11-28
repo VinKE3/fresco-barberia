@@ -10,6 +10,10 @@ import {
   products,
 } from "./inventory";
 import {
+  branchExpenses,
+  cashRegisterClosures,
+} from "./finance";
+import {
   loyaltyLedger,
   loyaltyTiers,
   referrals,
@@ -30,6 +34,8 @@ export const branchesRelations = relations(branches, ({ many }) => ({
   incomingTransfers: many(inventoryMovements, { relationName: "relatedBranchMovements" }),
   orders: many(orders),
   loyaltyLedger: many(loyaltyLedger),
+  expenses: many(branchExpenses),
+  cashClosures: many(cashRegisterClosures),
 }));
 
 export const branchSchedulesRelations = relations(branchSchedules, ({ one }) => ({
@@ -260,3 +266,28 @@ export const referralsRelations = relations(referrals, ({ one }) => ({
     references: [orders.id],
   }),
 }));
+
+export const branchExpensesRelations = relations(branchExpenses, ({ one }) => ({
+  branch: one(branches, {
+    fields: [branchExpenses.branchId],
+    references: [branches.id],
+  }),
+  recordedBy: one(users, {
+    fields: [branchExpenses.recordedByUserId],
+    references: [users.id],
+  }),
+}));
+
+export const cashRegisterClosuresRelations = relations(
+  cashRegisterClosures,
+  ({ one }) => ({
+    branch: one(branches, {
+      fields: [cashRegisterClosures.branchId],
+      references: [branches.id],
+    }),
+    closedBy: one(users, {
+      fields: [cashRegisterClosures.closedByUserId],
+      references: [users.id],
+    }),
+  })
+);

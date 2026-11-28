@@ -19,6 +19,7 @@ Sistema integral multi-sede para **Fresco Barbería** (Villa El Salvador, Villa 
 - [x] Gestión de Sedes y Feriados (`/dashboard/sedes`): alta y edición de sucursales (dirección, distrito, WhatsApp, estado), horario semanal de 7 días y excepciones por feriados
 - [x] Bloque 3: Panel operativo de sede (`/dashboard/agenda` con Walk-in, `/dashboard/caja` con Escáner QR web + Yape/Plin/Efectivo + cierre del día, `/dashboard/inventario` separado Venta vs Consumo interno + Kardex y transferencias entre sedes)
 - [x] Bloque 4: Dashboard gerencial comparativo (`/dashboard` VES vs VMT, rentabilidad productos vs insumos, cumpleañeros con WhatsApp) y Centro de Gestión (`/dashboard/configuracion` cuponera, servicios y barberos/comisiones)
+- [x] Bloque 5 (Métricas PRO): Utilidad neta real con gastos fijos por sede, arqueo de caja con sobrante/faltante, gráfico diario por sede, top servicios/productos, stock sin rotación, horas pico, clientes dormidos (+25 días) con WhatsApp, auditoría antifugas y exportación CSV (`/api/admin/analytics/export`)
 
 ## 4. Tarea Actual
 - Listo para demo comercial y despliegue en producción.
