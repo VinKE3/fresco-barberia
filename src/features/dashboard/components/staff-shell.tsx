@@ -10,6 +10,7 @@ import {
   Package,
   QrCode,
   ScanLine,
+  SlidersHorizontal,
 } from "lucide-react";
 import { FrescoLogo } from "@/components/shared/fresco-logo";
 import { Badge } from "@/components/ui/badge";
@@ -30,6 +31,7 @@ const STAFF_NAV = [
   { href: "/dashboard/caja", label: "Caja & QR", mobileLabel: "Caja QR", icon: ScanLine },
   { href: "/dashboard/inventario", label: "Inventario", mobileLabel: "Stock", icon: Package },
   { href: "/dashboard/sedes", label: "Sedes", mobileLabel: "Sedes", icon: Building2 },
+  { href: "/dashboard/configuracion", label: "Gestión", mobileLabel: "Gestión", icon: SlidersHorizontal },
 ] as const;
 
 const ROLE_LABEL: Record<UserRole, string> = {

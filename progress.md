@@ -1,7 +1,7 @@
-# Estado del Proyecto: Bloque 2 Completado
+# Estado del Proyecto: MVP Completo (Bloques 1–4)
 
 ## 1. Objetivo General
-Sistema integral multi-sede para **Fresco Barbería** (Villa El Salvador y Villa María del Triunfo) con agenda y excepciones por feriado, walk-ins, fidelización por QR, referidos, descuentos de cumpleaños, inventario separado (venta vs. consumo interno) con Kardex, caja y métricas comparativas.
+Sistema integral multi-sede para **Fresco Barbería** (Villa El Salvador, Villa María del Triunfo y sedes futuras) con agenda y excepciones por feriado, walk-ins, fidelización por QR, referidos, descuentos de cumpleaños, inventario separado (venta vs. consumo interno) con Kardex, caja y métricas comparativas.
 
 ## 2. Decisiones Técnicas Clave
 - Framework: Next.js 16 (App Router + `proxy.ts`) + TypeScript estricto + Tailwind CSS v4.
@@ -18,10 +18,10 @@ Sistema integral multi-sede para **Fresco Barbería** (Villa El Salvador y Villa
 - [x] Bloque 2: Landing pública (`/`), Autenticación (`/login`, `/register`), motor de disponibilidad + feriados (`/api/public/availability`) y Portal del Cliente (`/mi-cuenta` con QR real, cuponera, reserva de turnos y referidos)
 - [x] Gestión de Sedes y Feriados (`/dashboard/sedes`): alta y edición de sucursales (dirección, distrito, WhatsApp, estado), horario semanal de 7 días y excepciones por feriados
 - [x] Bloque 3: Panel operativo de sede (`/dashboard/agenda` con Walk-in, `/dashboard/caja` con Escáner QR web + Yape/Plin/Efectivo + cierre del día, `/dashboard/inventario` separado Venta vs Consumo interno + Kardex y transferencias entre sedes)
-- [ ] Bloque 4: Panel del dueño (comparativa VES vs. VMT, editor de premios de cuponera, barberos/comisiones y cumpleañeros con WhatsApp)
+- [x] Bloque 4: Dashboard gerencial comparativo (`/dashboard` VES vs VMT, rentabilidad productos vs insumos, cumpleañeros con WhatsApp) y Centro de Gestión (`/dashboard/configuracion` cuponera, servicios y barberos/comisiones)
 
 ## 4. Tarea Actual
-- Iniciar el Bloque 4: Panel gerencial del dueño (métricas comparativas entre sedes, configuración de cuponera/referidos/cumpleaños, gestión de barberos y módulo de cumpleañeros).
+- Listo para demo comercial y despliegue en producción.
 
 ## 5. Bloqueos / Notas
 - Nota de despliegue: Si el proyecto escala en entorno Serverless multi-instancia (Vercel), migrar `rate-limit.ts` a `@upstash/ratelimit`.
