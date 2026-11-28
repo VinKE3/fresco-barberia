@@ -1,9 +1,10 @@
-export type UserRole = "user" | "admin" | "moderator";
+export type UserRole = "owner" | "manager" | "barber" | "client";
 
 export type SessionPayload = {
   userId: string;
   role: UserRole;
-  tenantId?: string;
+  branchId?: string | null;
+  isBarber?: boolean;
   exp?: number;
 };
 

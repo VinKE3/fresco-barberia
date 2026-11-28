@@ -52,7 +52,11 @@ export async function proxy(request: NextRequest) {
   }
 
   // 3. Verificar rol extraído del payload firmado criptográficamente
-  if (isAdminRoute && session.data?.role !== "admin") {
+  if (
+    isAdminRoute &&
+    session.data?.role !== "owner" &&
+    session.data?.role !== "manager"
+  ) {
     return NextResponse.json(
       { error: "Acceso denegado: permisos insuficientes" },
       { status: 403 }

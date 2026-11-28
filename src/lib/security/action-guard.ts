@@ -27,6 +27,7 @@ async function getAuthenticatedContext(): Promise<SessionPayload | null> {
 export function guardedAction<TInput, TOutput>(options: {
   schema: z.ZodType<TInput>;
   requiredRole?: UserRole;
+  allowedRoles?: UserRole[];
   action: (data: TInput, ctx: SessionPayload) => Promise<TOutput>;
 }) {
   return async (rawData: unknown): Promise<ActionResponse<TOutput>> => {
@@ -39,11 +40,13 @@ export function guardedAction<TInput, TOutput>(options: {
         };
       }
 
-      if (
-        options.requiredRole &&
-        ctx.role !== options.requiredRole &&
-        ctx.role !== "admin"
-      ) {
+      const isOwner = ctx.role === "owner";
+      const missingAllowed =
+        options.allowedRoles && !options.allowedRoles.includes(ctx.role);
+      const missingRequired =
+        options.requiredRole && ctx.role !== options.requiredRole;
+
+      if (!isOwner && (missingAllowed || missingRequired)) {
         return {
           success: false,
           error: "Permisos insuficientes para realizar esta acción.",

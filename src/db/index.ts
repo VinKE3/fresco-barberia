@@ -14,4 +14,9 @@ if (env.NODE_ENV !== "production") {
   globalForDb.postgresClient = client;
 }
 
+export { client };
 export const db = drizzle(client, { schema });
+
+export async function closeDb(): Promise<void> {
+  await client.end();
+}
