@@ -4,9 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Building2,
+  CalendarDays,
   LayoutDashboard,
   LogOut,
+  Package,
   QrCode,
+  ScanLine,
 } from "lucide-react";
 import { FrescoLogo } from "@/components/shared/fresco-logo";
 import { Badge } from "@/components/ui/badge";
@@ -22,8 +25,11 @@ type StaffShellProps = {
 };
 
 const STAFF_NAV = [
-  { href: "/dashboard", label: "Resumen", icon: LayoutDashboard },
-  { href: "/dashboard/sedes", label: "Sedes y Horarios", icon: Building2 },
+  { href: "/dashboard", label: "Resumen", mobileLabel: "Resumen", icon: LayoutDashboard },
+  { href: "/dashboard/agenda", label: "Agenda", mobileLabel: "Agenda", icon: CalendarDays },
+  { href: "/dashboard/caja", label: "Caja & QR", mobileLabel: "Caja QR", icon: ScanLine },
+  { href: "/dashboard/inventario", label: "Inventario", mobileLabel: "Stock", icon: Package },
+  { href: "/dashboard/sedes", label: "Sedes", mobileLabel: "Sedes", icon: Building2 },
 ] as const;
 
 const ROLE_LABEL: Record<UserRole, string> = {
@@ -44,7 +50,7 @@ export function StaffShell({ userName, userRole, children }: StaffShellProps) {
             <FrescoLogo size="sm" showWordmark />
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-1 lg:flex">
             {STAFF_NAV.map((item) => {
               const active =
                 item.href === "/dashboard"
@@ -56,7 +62,7 @@ export function StaffShell({ userName, userRole, children }: StaffShellProps) {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors",
+                    "inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors",
                     active
                       ? "bg-secondary text-brand-deep"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -74,7 +80,7 @@ export function StaffShell({ userName, userRole, children }: StaffShellProps) {
             })}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <div className="hidden text-right sm:block">
               <p className="text-xs font-bold text-foreground">{userName}</p>
               <Badge
@@ -96,28 +102,29 @@ export function StaffShell({ userName, userRole, children }: StaffShellProps) {
               <span className="hidden sm:inline">Vista Cliente</span>
             </Link>
 
-            <form action={logoutAction} className="hidden md:block">
+            <form action={logoutAction}>
               <Button
                 type="submit"
                 variant="ghost"
                 size="sm"
                 className="rounded-full text-destructive hover:bg-destructive/10 hover:text-destructive"
+                title="Cerrar sesión"
               >
                 <LogOut className="size-4" />
-                Salir
+                <span className="hidden sm:inline">Salir</span>
               </Button>
             </form>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6">
         {children}
       </main>
 
       <nav
         aria-label="Navegación móvil staff"
-        className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-md items-center justify-around rounded-full border border-border bg-card px-2 py-2 shadow-lg md:hidden"
+        className="fixed inset-x-3 bottom-4 z-40 mx-auto flex max-w-md items-center justify-around rounded-full border border-border bg-card px-2 py-2 shadow-lg lg:hidden"
       >
         {STAFF_NAV.map((item) => {
           const active =
@@ -130,33 +137,15 @@ export function StaffShell({ userName, userRole, children }: StaffShellProps) {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center gap-0.5 rounded-2xl px-3 py-1 text-[11px] font-semibold transition-colors",
+                "flex flex-col items-center gap-0.5 rounded-2xl px-2.5 py-1 text-[10px] font-semibold transition-colors",
                 active ? "text-primary" : "text-muted-foreground"
               )}
             >
               <Icon className="size-5" />
-              <span>{item.label}</span>
+              <span>{item.mobileLabel}</span>
             </Link>
           );
         })}
-
-        <Link
-          href="/mi-cuenta"
-          className="flex flex-col items-center gap-0.5 rounded-2xl px-3 py-1 text-[11px] font-semibold text-muted-foreground"
-        >
-          <QrCode className="size-5" />
-          <span>Mi QR</span>
-        </Link>
-
-        <form action={logoutAction}>
-          <button
-            type="submit"
-            className="flex flex-col items-center gap-0.5 rounded-2xl px-3 py-1 text-[11px] font-semibold text-destructive"
-          >
-            <LogOut className="size-5" />
-            <span>Salir</span>
-          </button>
-        </form>
       </nav>
     </div>
   );

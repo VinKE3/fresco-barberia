@@ -7,7 +7,8 @@ import {
   Cake,
   CalendarDays,
   MapPin,
-  Scissors,
+  Package,
+  ScanLine,
   Sparkles,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -245,32 +246,53 @@ export default async function DashboardPage() {
       </div>
 
       <Card className="rounded-3xl border border-primary/30 bg-secondary/50 shadow-none ring-0">
-        <CardContent className="flex flex-col justify-between gap-3 p-6 sm:flex-row sm:items-center">
+        <CardContent className="flex flex-col justify-between gap-4 p-6 lg:flex-row lg:items-center">
           <div className="flex items-start gap-3">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
               <Sparkles className="size-5" />
             </div>
             <div>
               <h3 className="text-base font-extrabold text-foreground">
-                Próximos módulos listos para construir (Bloques 3 y 4)
+                Accesos operativos diarios
               </h3>
               <p className="text-xs text-muted-foreground">
-                Agenda en vivo + Walk-in, Escáner QR web, Caja
-                Yape/Plin/Efectivo, Kardex entre sedes y métricas comparativas
-                del dueño.
+                Atiende clientes al paso, escanea cuponeras QR, cobra con
+                Yape/Plin/Efectivo y controla tu inventario por sede.
               </p>
             </div>
           </div>
-          <Link
-            href="/mi-cuenta/reservar"
-            className={cn(
-              buttonVariants({ size: "sm" }),
-              "shrink-0 rounded-full font-bold"
-            )}
-          >
-            <Scissors className="size-3.5" />
-            Probar reserva online
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/dashboard/agenda"
+              className={cn(
+                buttonVariants({ variant: "secondary", size: "sm" }),
+                "rounded-full font-bold"
+              )}
+            >
+              <CalendarDays className="size-3.5" />
+              Agenda & Walk-in
+            </Link>
+            <Link
+              href="/dashboard/caja"
+              className={cn(
+                buttonVariants({ size: "sm" }),
+                "rounded-full font-bold"
+              )}
+            >
+              <ScanLine className="size-3.5" />
+              Caja & Escáner QR
+            </Link>
+            <Link
+              href="/dashboard/inventario"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "sm" }),
+                "rounded-full font-bold"
+              )}
+            >
+              <Package className="size-3.5" />
+              Inventario Kardex
+            </Link>
+          </div>
         </CardContent>
       </Card>
     </div>

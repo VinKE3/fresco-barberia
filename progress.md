@@ -17,11 +17,11 @@ Sistema integral multi-sede para **Fresco Barbería** (Villa El Salvador y Villa
 - [x] Bloque 1: Esquema completo de Drizzle en `src/db/schema/` + Seed de demo VES & VMT (`npm run db:seed`)
 - [x] Bloque 2: Landing pública (`/`), Autenticación (`/login`, `/register`), motor de disponibilidad + feriados (`/api/public/availability`) y Portal del Cliente (`/mi-cuenta` con QR real, cuponera, reserva de turnos y referidos)
 - [x] Gestión de Sedes y Feriados (`/dashboard/sedes`): alta y edición de sucursales (dirección, distrito, WhatsApp, estado), horario semanal de 7 días y excepciones por feriados
-- [ ] Bloque 3: Panel operativo de sede (agenda, walk-ins, escáner QR, cobro Yape/Plin/Efectivo e inventario)
-- [ ] Bloque 4: Panel del dueño (comparativa VES vs. VMT, feriados, editor de premios y cumpleañeros)
+- [x] Bloque 3: Panel operativo de sede (`/dashboard/agenda` con Walk-in, `/dashboard/caja` con Escáner QR web + Yape/Plin/Efectivo + cierre del día, `/dashboard/inventario` separado Venta vs Consumo interno + Kardex y transferencias entre sedes)
+- [ ] Bloque 4: Panel del dueño (comparativa VES vs. VMT, editor de premios de cuponera, barberos/comisiones y cumpleañeros con WhatsApp)
 
 ## 4. Tarea Actual
-- Iniciar el Bloque 3: Panel operativo de sede (agenda diaria + walk-in, escáner QR web, cobro rápido y gestión de inventario/Kardex).
+- Iniciar el Bloque 4: Panel gerencial del dueño (métricas comparativas entre sedes, configuración de cuponera/referidos/cumpleaños, gestión de barberos y módulo de cumpleañeros).
 
 ## 5. Bloqueos / Notas
 - Nota de despliegue: Si el proyecto escala en entorno Serverless multi-instancia (Vercel), migrar `rate-limit.ts` a `@upstash/ratelimit`.
